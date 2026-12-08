@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSP &amp; Headers Guard — OWASP Secure Headers &amp; PCI DSS 4.0 Auditor</title>
+  <meta name="description" content="100% client-side OWASP Secure Headers and PCI DSS 4.0 (6.4.3 / 11.6.1) HTTP response header, CSP, HSTS, CORS, and Set-Cookie security auditor.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">OWASP Secure Headers · PCI DSS 4.0 (11.6.1) · 100% Client-Side</div>
+      <h1>CSP &amp; Headers Guard</h1>
+      <p class="subtitle">Paste raw HTTP response headers (e.g., <code>curl -I</code>) to audit Content-Security-Policy, HSTS, Clickjacking, CORS, Cookie flags, and version leaks — zero server uploads.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/OnTechnologyCo/csp-headers-guard/releases/tag/v1.0.0" target="_blank" rel="noopener">Download CLI v1.0.0</a>
+        <a class="btn secondary" href="https://github.com/OnTechnologyCo/csp-headers-guard" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="toolbar">
+        <h2>Interactive HTTP Headers &amp; CSP Auditor</h2>
+        <div class="btn-group">
+          <button id="loadVulnerableBtn" class="btn small" type="button">Load Vulnerable Headers</button>
+          <button id="loadHardenedBtn" class="btn small" type="button">Load Hardened Headers</button>
+          <label class="btn small file-label">
+            Open Local .txt
+            <input id="fileInput" type="file" accept=".txt,.headers,text/plain">
+          </label>
+        </div>
+      </div>
+
+      <label for="headersInput" class="sr-only">Raw HTTP Headers Input</label>
+      <textarea id="headersInput" rows="11" spellcheck="false" placeholder="Paste curl -I response headers here..."></textarea>
+
+      <div class="run-row">
+        <button id="auditBtn" class="btn primary" type="button">Audit HTTP Headers</button>
+        <span id="metaBadge" class="meta-pill">Headers: —</span>
+      </div>
+
+      <div id="scoreBanner" class="score-banner" role="status" aria-live="polite"></div>
+      <ul id="findingsList" class="findings-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>MIT Licensed · Built by <a href="https://github.com/OnTechnologyCo" target="_blank" rel="noopener">OnTechnologyCo</a> · Zero telemetry, zero server uploads.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

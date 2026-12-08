@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Security-Policy: default-src *; script-src 'self' 'unsafe-inline' 'unsafe-eval'
+Strict-Transport-Security: max-age=86400
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Set-Cookie: session_id=weak123; Path=/
+Server: nginx/1.24.0
+X-Powered-By: Express
